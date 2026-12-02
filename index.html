@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shakti Studio</title>
+<meta name="theme-color" content="#1f3d30">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Shakti Studio">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  html, body { margin: 0; height: 100%; background: #1f3d30; overflow: hidden; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #f2f6f1; }
+  #splash { position: fixed; inset: 0; display: grid; place-items: center; background: #1f3d30; color: #f7e3c0; font: 600 18px system-ui, sans-serif; transition: opacity .4s; z-index: 2; }
+  #splash img { width: 132px; height: 132px; border-radius: 50%; border: 3px solid #e2c27a; display: block; margin: 0 auto 14px; }
+  #splash small { display: block; font-weight: 400; opacity: .75; margin-top: 6px; font-size: 13px; text-align: center; }
+  #offline { display: none; position: fixed; inset: 0; z-index: 3; background: #1f3d30; color: #f1f7ee; font: 16px system-ui, sans-serif; text-align: center; padding: 40px 24px; }
+  #offline button { margin-top: 16px; padding: 10px 22px; border-radius: 999px; border: 0; background: #e6bb62; color: #2a2010; font-weight: 700; font-size: 16px; }
+</style>
+</head>
+<body>
+<div id="splash"><div><img src="icon-192.png" alt=""><div>शक्ति योगा एंड डांस स्टूडियो<small>Loading…</small></div></div></div>
+<div id="offline"><div>इंटरनेट नहीं है।<br>Internet connect करके दोबारा खोलें।</div><button onclick="location.reload()">Try again</button></div>
+<iframe id="app" title="Shakti Studio" allow="clipboard-write; microphone"></iframe>
+<script>
+  // Live studio app (Google Apps Script web app). Its link never changes when a new version is deployed.
+  var APP_URL = 'https://script.google.com/macros/s/AKfycbyC33FK9iWWWyh6LGiAk5_468L04OGoRyI1XKBNJWB7cRwR1jTU7wsNeyRNkf8w9hmkew/exec';
+  var f = document.getElementById('app'), sp = document.getElementById('splash');
+  if (!navigator.onLine) document.getElementById('offline').style.display = 'block';
+  var q = location.search && /[?&]page=pay/.test(location.search) ? location.search : '';
+  f.src = APP_URL + q;
+  f.addEventListener('load', function () { sp.style.opacity = 0; setTimeout(function () { sp.remove(); }, 450); });
+  setTimeout(function () { if (sp.isConnected) { sp.style.opacity = 0; setTimeout(function () { sp.remove(); }, 450); } }, 9000);
+  window.addEventListener('online', function () { document.getElementById('offline').style.display = 'none'; });
+  window.addEventListener('offline', function () { document.getElementById('offline').style.display = 'block'; });
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
